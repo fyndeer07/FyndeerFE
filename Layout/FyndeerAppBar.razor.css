@@ -1,0 +1,52 @@
+.appbar-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 500;
+    margin-left: 4px;
+}
+
+.logo-fynd {
+    color: #185FA5;
+}
+
+.logo-eer {
+    color: #1D9E75;
+}
+
+.appbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-right: 8px;
+}
+
+.appbar-nav-link {
+    color: #222222;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+    .appbar-nav-link:hover {
+        color: #185FA5;
+    }
+
+.appbar-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background-color: #185FA5;
+    color: #FFFFFF;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+    .appbar-nav-cta:hover {
+        background-color: #0C447C;
+        color: #FFFFFF;
+    }

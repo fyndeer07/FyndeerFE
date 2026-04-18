@@ -1,0 +1,231 @@
+@page "/list-your-practice"
+
+@if (_isSubmitted)
+{
+    <div class="sf-success-wrap">
+        <div class="sf-success-card">
+            <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Style="color:#1D9E75; font-size:52px;" />
+            <h2 class="sf-success-title">You're on the list!</h2>
+            <p class="sf-success-body">
+                We'll review your listing within 24 hours. You'll receive an email confirmation when your profile goes live.
+            </p>
+            <a href="/" class="sf-success-link">Back to home</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="sf-page">
+        <div class="sf-main">
+
+            <div class="sf-header">
+                <div class="sf-header-row">
+                    <h1 class="sf-heading">List your practice</h1>
+                    <span class="sf-badge-free">Free</span>
+                </div>
+                <p class="sf-subtitle">
+                    Join the Fyndeer directory and be discovered by the Nepali community in Fairfax County.
+                    We review every listing within 24 hours.
+                </p>
+            </div>
+
+            <EditForm Model="@_form" OnValidSubmit="@HandleSubmit">
+                <DataAnnotationsValidator />
+
+                <!-- PERSONAL INFORMATION -->
+                <div class="sf-section">
+                    <span class="sf-section-label">PERSONAL INFORMATION</span>
+                    <div class="sf-row-2">
+                        <div class="sf-field">
+                            <label class="sf-label">Full name <span class="sf-required">*</span></label>
+                            <InputText @bind-Value="_form.FullName" placeholder="Dr. Arun Shrestha" class="sf-input" />
+                            <ValidationMessage For="@(() => _form.FullName)" class="sf-error" />
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label">Professional title <span class="sf-required">*</span></label>
+                            <InputText @bind-Value="_form.ProfessionalTitle" placeholder="e.g. MD, JD, CPA, Licensed Realtor" class="sf-input" />
+                            <ValidationMessage For="@(() => _form.ProfessionalTitle)" class="sf-error" />
+                        </div>
+                    </div>
+                    <div class="sf-row-2">
+                        <div class="sf-field">
+                            <label class="sf-label">Category <span class="sf-required">*</span></label>
+                            <InputSelect @bind-Value="_form.CategoryId" class="sf-select">
+                                <option value="">Select a category</option>
+                                @foreach (var cat in _categories)
+                                {
+                                    <option value="@cat.Id">@cat.Name</option>
+                                }
+                            </InputSelect>
+                            <ValidationMessage For="@(() => _form.CategoryId)" class="sf-error" />
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label">Years of experience <span class="sf-required">*</span></label>
+                            <InputNumber @bind-Value="_form.YearsOfExperience" placeholder="e.g. 14" class="sf-input" />
+                            <ValidationMessage For="@(() => _form.YearsOfExperience)" class="sf-error" />
+                        </div>
+                    </div>
+                    <div class="sf-field">
+                        <label class="sf-label">License / certification number <span class="sf-required">*</span></label>
+                        <InputText @bind-Value="_form.LicenseNumber" placeholder="e.g. VA-12847" class="sf-input" />
+                        <ValidationMessage For="@(() => _form.LicenseNumber)" class="sf-error" />
+                    </div>
+                </div>
+
+                <!-- LANGUAGES SPOKEN -->
+                <div class="sf-section">
+                    <span class="sf-section-label">LANGUAGES SPOKEN</span>
+                    <div class="sf-languages">
+                        @foreach (var lang in _availableLanguages)
+                        {
+                            <label class="sf-checkbox-label">
+                                <InputCheckbox @bind-Value="lang.IsSelected" class="sf-checkbox" />
+                                <span>@lang.Name</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+
+                <!-- CONTACT & LOCATION -->
+                <div class="sf-section">
+                    <span class="sf-section-label">CONTACT &amp; LOCATION</span>
+                    <div class="sf-row-2">
+                        <div class="sf-field">
+                            <label class="sf-label">Phone number <span class="sf-required">*</span></label>
+                            <InputText @bind-Value="_form.PhoneNumber" placeholder="(703) 555-0184" class="sf-input" />
+                            <ValidationMessage For="@(() => _form.PhoneNumber)" class="sf-error" />
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label">Email address <span class="sf-required">*</span></label>
+                            <InputText @bind-Value="_form.Email" placeholder="your@email.com" class="sf-input" />
+                            <ValidationMessage For="@(() => _form.Email)" class="sf-error" />
+                        </div>
+                    </div>
+                    <div class="sf-row-2">
+                        <div class="sf-field">
+                            <label class="sf-label">Website <span class="sf-optional">(optional)</span></label>
+                            <InputText @bind-Value="_form.Website" placeholder="https://yourwebsite.com" class="sf-input" />
+                        </div>
+                        <div class="sf-field">
+                            <label class="sf-label">Service area <span class="sf-required">*</span></label>
+                            <InputText @bind-Value="_form.ServiceArea" placeholder="e.g. Fairfax, Burke, Centreville" class="sf-input" />
+                            <ValidationMessage For="@(() => _form.ServiceArea)" class="sf-error" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- YOUR PROFILE -->
+                <div class="sf-section">
+                    <span class="sf-section-label">YOUR PROFILE</span>
+                    <div class="sf-field">
+                        <label class="sf-label">Bio — tell the community about your practice <span class="sf-required">*</span></label>
+                        <InputTextArea @bind-Value="_form.Bio"
+                                       placeholder="Share your background, specialties, and why you're passionate about serving the Nepali community. Max 300 words."
+                                       class="sf-textarea"
+                                       rows="5" />
+                        <ValidationMessage For="@(() => _form.Bio)" class="sf-error" />
+                    </div>
+                    <div class="sf-field">
+                        <label class="sf-label">Profile photo <span class="sf-optional">(optional)</span></label>
+                        <label class="sf-upload-zone">
+                            <InputFile OnChange="@HandlePhotoSelected" accept=".jpg,.jpeg,.png" class="sf-file-input" />
+                            <MudIcon Icon="@Icons.Material.Outlined.Image" Style="color:#999999; font-size:36px;" />
+                            <p class="sf-upload-primary">Click to upload or drag a photo here</p>
+                            <p class="sf-upload-hint">JPG or PNG, max 5MB · A real photo builds community trust</p>
+                        </label>
+                        @if (!string.IsNullOrEmpty(_selectedFileName))
+                        {
+                            <p class="sf-upload-selected">
+                                <MudIcon Icon="@Icons.Material.Filled.AttachFile" Style="font-size:14px; vertical-align:middle;" />
+                                @_selectedFileName
+                            </p>
+                        }
+                    </div>
+                </div>
+
+                <!-- CONFIRMATION -->
+                <div class="sf-section">
+                    <span class="sf-section-label">CONFIRMATION</span>
+                    <label class="sf-confirm-label">
+                        <InputCheckbox @bind-Value="_form.ConfirmedAccurate" class="sf-checkbox sf-checkbox-confirm" />
+                        <span>I confirm that I am a licensed professional and all information provided above is accurate and up to date.</span>
+                    </label>
+                    <ValidationMessage For="@(() => _form.ConfirmedAccurate)" class="sf-error" />
+                </div>
+
+                <button type="submit" class="sf-submit" disabled="@_isSubmitting">
+                    @if (_isSubmitting)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" Style="color:white;" />
+                    }
+                    else
+                    {
+                        <span>Submit for review</span>
+                    }
+                </button>
+                <div class="sf-submit-footer">
+                    <p>We review every listing within 24 hours.</p>
+                    <p>You will receive an email confirmation when your profile goes live.</p>
+                </div>
+
+            </EditForm>
+        </div>
+
+        <aside class="sf-sidebar">
+            <div class="sf-sidebar-card">
+                <h3 class="sf-sidebar-title">What happens next</h3>
+                <ol class="sf-steps">
+                    <li class="sf-step">
+                        <span class="sf-step-num">1</span>
+                        <span class="sf-step-text">Submit your form — takes about 3 minutes.</span>
+                    </li>
+                    <li class="sf-step">
+                        <span class="sf-step-num">2</span>
+                        <span class="sf-step-text">Our team reviews your listing within 24 hours.</span>
+                    </li>
+                    <li class="sf-step">
+                        <span class="sf-step-num">3</span>
+                        <span class="sf-step-text">You get an email when your profile goes live.</span>
+                    </li>
+                    <li class="sf-step">
+                        <span class="sf-step-num">4</span>
+                        <span class="sf-step-text">Community members start finding and contacting you.</span>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="sf-sidebar-card">
+                <h3 class="sf-sidebar-title">Why Fyndeer</h3>
+                <div class="sf-why-list">
+                    <div class="sf-why-item">
+                        <div class="sf-why-icon">
+                            <MudIcon Icon="@Icons.Material.Outlined.People" Style="color:#185FA5; font-size:22px;" />
+                        </div>
+                        <div class="sf-why-text">
+                            <p class="sf-why-heading">Community trust</p>
+                            <p class="sf-why-body">Reach clients who specifically want a professional from their community.</p>
+                        </div>
+                    </div>
+                    <div class="sf-why-item">
+                        <div class="sf-why-icon">
+                            <MudIcon Icon="@Icons.Material.Outlined.AttachMoney" Style="color:#185FA5; font-size:22px;" />
+                        </div>
+                        <div class="sf-why-text">
+                            <p class="sf-why-heading">Free to list</p>
+                            <p class="sf-why-body">No cost to join. Premium placement available later.</p>
+                        </div>
+                    </div>
+                    <div class="sf-why-item">
+                        <div class="sf-why-icon">
+                            <MudIcon Icon="@Icons.Material.Outlined.VerifiedUser" Style="color:#185FA5; font-size:22px;" />
+                        </div>
+                        <div class="sf-why-text">
+                            <p class="sf-why-heading">Verified listing</p>
+                            <p class="sf-why-body">We check every submission before it goes live.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+}

@@ -1,0 +1,22 @@
+<MudAppBar Elevation="0" Dense="false" Style="border-bottom: 0.5px solid #DDDDDD; background-color: #FFFFFF; color: #222222;">
+    <MudIconButton Icon="@Icons.Material.Filled.Menu"
+                   Color="Color.Default"
+                   Edge="Edge.Start"
+                   OnClick="@OnMenuClick" />
+    <a href="/" class="appbar-logo">
+        <span class="logo-fynd">fynd</span><span class="logo-eer">eer</span>
+    </a>
+    <MudSpacer />
+    <MudHidden Breakpoint="Breakpoint.SmAndDown">
+        <nav class="appbar-nav">
+            <a href="/professionals" class="appbar-nav-link">Find a professional</a>
+            <a href="/list-your-practice" class="appbar-nav-cta">List your practice</a>
+        </nav>
+    </MudHidden>
+    <MudHidden Breakpoint="Breakpoint.MdAndUp">
+        <a href="/list-your-practice" class="appbar-nav-cta">List your practice</a>
+    </MudHidden>
+    <MudIconButton Icon="@(IsDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                   Color="Color.Default"
+                   OnClick="@OnDarkModeToggle" />
+</MudAppBar>
