@@ -1,0 +1,214 @@
+.pc-card {
+    background: #FFFFFF;
+    border: 0.5px solid #DDDDDD;
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.15s ease;
+}
+
+    .pc-card:hover {
+        border-color: #B5D4F4;
+    }
+
+/* ── Layout ──────────────────────────────────────────────── */
+.pc-layout {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+/* ── Left column ─────────────────────────────────────────── */
+.pc-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.pc-badge-sponsored {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    background-color: #E6F1FB;
+    color: #185FA5;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.pc-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 500;
+    color: #444444;
+    flex-shrink: 0;
+}
+
+/* ── Right content ───────────────────────────────────────── */
+.pc-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ── Top row: name + rating ──────────────────────────────── */
+.pc-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pc-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.pc-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #222222;
+    margin: 0 0 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pc-subtitle {
+    font-size: 13px;
+    color: #666666;
+    margin: 0;
+}
+
+/* ── Rating ──────────────────────────────────────────────── */
+.pc-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.pc-stars {
+    color: #EF9F27;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.pc-rating-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: #222222;
+}
+
+.pc-review-count {
+    font-size: 12px;
+    color: #999999;
+}
+
+/* ── Tags ────────────────────────────────────────────────── */
+.pc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pc-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    background-color: #F5F5F5;
+    color: #444444;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ── Bio ─────────────────────────────────────────────────── */
+.pc-bio {
+    font-size: 13px;
+    color: #444444;
+    margin: 0;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.pc-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 2px;
+}
+
+.pc-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #666666;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pc-location-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #1D9E75;
+    flex-shrink: 0;
+}
+
+.pc-view-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    background-color: #FFFFFF;
+    color: #185FA5;
+    border: 0.5px solid #185FA5;
+    border-radius: 8px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+    .pc-view-btn:hover {
+        background-color: #E6F1FB;
+    }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .pc-top-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .pc-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pc-view-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -7,7 +7,10 @@ namespace Fyndeer.App.Pages;
 
 public partial class SignupForm
 {
+    [CascadingParameter(Name = "LangKey")] private string _langKey { get; set; } = "en";
+
     [Inject] private IDataService DataService { get; set; } = default!;
+    [Inject] private LanguageService Lang { get; set; } = default!;
 
     private SignupFormModel _form = new();
     private List<Category> _categories = [];
@@ -15,6 +18,10 @@ public partial class SignupForm
     private bool _isSubmitting;
     private bool _isSubmitted;
     private string? _selectedFileName;
+
+    private int BioWordCount => string.IsNullOrWhiteSpace(_form.Bio)
+        ? 0
+        : _form.Bio.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
 
     protected override async Task OnInitializedAsync()
     {
@@ -26,6 +33,9 @@ public partial class SignupForm
             new() { Name = "English" },
             new() { Name = "Maithili" },
             new() { Name = "Newari" },
+            new() { Name = "Tamang" },
+            new() { Name = "Gurung" },
+            new() { Name = "Other" },
         ];
     }
 

@@ -5,14 +5,16 @@
 <MudDialogProvider />
 <MudSnackbarProvider />
 
-<MudLayout>
-    <FyndeerAppBar IsDarkMode="@_isDarkMode"
-                   OnDarkModeToggle="@ToggleDarkMode"
-                   OnMenuClick="@ToggleDrawer" />
-    <MudDrawer @bind-Open="@_drawerOpen" Variant="DrawerVariant.Temporary" Elevation="0">
-        <NavMenu />
-    </MudDrawer>
-    <MudMainContent Style="padding:0">
-        @Body
-    </MudMainContent>
-</MudLayout>
+<CascadingValue Value="@_langKey" Name="LangKey">
+    <MudLayout>
+        <FyndeerAppBar IsDarkMode="@_isDarkMode"
+                       OnDarkModeToggle="@ToggleDarkMode"
+                       OnMenuClick="@ToggleDrawer" />
+        <MudDrawer @bind-Open="@_drawerOpen" Variant="DrawerVariant.Temporary" Elevation="0">
+            <NavMenu />
+        </MudDrawer>
+        <MudMainContent Style="padding:0">
+            @Body
+        </MudMainContent>
+    </MudLayout>
+</CascadingValue>

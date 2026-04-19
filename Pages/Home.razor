@@ -1,9 +1,124 @@
 @page "/"
 
-<div style="padding: 64px 24px; text-align: center;">
-    <h1>Welcome to Fyndeer</h1>
-    <p style="color: #666666; margin-top: 8px;">Find trusted Nepali professionals in Fairfax County.</p>
-    <a href="/professionals" style="display: inline-block; margin-top: 24px; padding: 12px 24px; background: #185FA5; color: white; border-radius: 8px; text-decoration: none; font-weight: 500;">
-        Find a Professional
-    </a>
-</div>
+<!-- HERO -->
+<section class="home-hero">
+    <p class="home-hero-pill">@Lang.T("home.pill")</p>
+    <h1 class="home-hero-heading">
+        @Lang.T("home.heading1")<br />
+        from <span class="home-hero-accent">@Lang.T("home.heading2")</span>
+    </h1>
+    <p class="home-hero-sub">@Lang.T("home.sub")</p>
+    <div class="home-search-wrap">
+        <div class="home-search-bar">
+            <MudIcon Icon="@Icons.Material.Outlined.Search" Style="color:#999999; font-size:20px; flex-shrink:0;" />
+            <input type="text"
+                   class="home-search-input"
+                   placeholder="@Lang.T("home.search.placeholder")"
+                   value="@_searchText"
+                   @oninput="HandleInput"
+                   @onfocus="HandleFocus"
+                   @onblur="HandleBlur"
+                   @onkeydown="@HandleSearchKeyDown"
+                   autocomplete="off" />
+            <div class="home-search-divider"></div>
+            <MudIcon Icon="@Icons.Material.Outlined.LocationOn" Style="color:#1D9E75; font-size:18px; flex-shrink:0;" />
+            <span class="home-search-location">@Lang.T("home.search.location")</span>
+            <button class="home-search-btn" @onclick="@HandleSearch">@Lang.T("home.search.btn")</button>
+        </div>
+
+        @if (_showSuggestions && _suggestions.Count > 0)
+        {
+            <div class="home-autocomplete">
+                @foreach (var s in _suggestions)
+                {
+                    <div class="home-ac-item" @onmousedown:preventDefault @onclick="() => SelectSuggestion(s)">
+                        <div class="home-ac-icon home-ac-icon--@s.SuggestionType">
+                            @if (s.SuggestionType == "professional")
+                            {
+                                <MudIcon Icon="@Icons.Material.Outlined.Person" Style="font-size:16px;" />
+                            }
+                            else if (s.SuggestionType == "category")
+                            {
+                                <MudIcon Icon="@Icons.Material.Outlined.Category" Style="font-size:16px;" />
+                            }
+                            else
+                            {
+                                <MudIcon Icon="@Icons.Material.Outlined.Search" Style="font-size:16px;" />
+                            }
+                        </div>
+                        <div class="home-ac-text">
+                            <span class="home-ac-label">@s.Label</span>
+                            <span class="home-ac-sub">@s.SubLabel</span>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Outlined.ArrowForward" Style="font-size:14px; color:#CCCCCC; flex-shrink:0;" />
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- BROWSE BY CATEGORY -->
+<section class="home-section">
+    <p class="home-section-label">@Lang.T("home.cats.label")</p>
+    <div class="home-category-grid">
+        @foreach (var cat in _categories)
+        {
+            <a href="/professionals?category=@cat.Id" class="home-cat-card">
+                <div class="home-cat-icon" style="background-color:@GetCatIconBg(cat.Id);">
+                    <MudIcon Icon="@GetCatIcon(cat.Id)" Style="@GetCatIconStyle(cat.Id)" />
+                </div>
+                <p class="home-cat-name">@cat.Name</p>
+                <p class="home-cat-count">@Lang.T("home.cats.listed", GetCatCount(cat.Id))</p>
+            </a>
+        }
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="home-section home-how-section">
+    <p class="home-section-label">@Lang.T("home.how.label")</p>
+    <div class="home-how-grid">
+        <div class="home-how-item">
+            <span class="home-how-num">1</span>
+            <div>
+                <p class="home-how-title">@Lang.T("home.how.1.title")</p>
+                <p class="home-how-body">@Lang.T("home.how.1.body")</p>
+            </div>
+        </div>
+        <div class="home-how-item">
+            <span class="home-how-num">2</span>
+            <div>
+                <p class="home-how-title">@Lang.T("home.how.2.title")</p>
+                <p class="home-how-body">@Lang.T("home.how.2.body")</p>
+            </div>
+        </div>
+        <div class="home-how-item">
+            <span class="home-how-num">3</span>
+            <div>
+                <p class="home-how-title">@Lang.T("home.how.3.title")</p>
+                <p class="home-how-body">@Lang.T("home.how.3.body")</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="home-cta-banner">
+    <div class="home-cta-text">
+        <p class="home-cta-heading">@Lang.T("home.cta.heading")</p>
+        <p class="home-cta-sub">@Lang.T("home.cta.sub")</p>
+    </div>
+    <a href="/list-your-practice" class="home-cta-btn">@Lang.T("home.cta.btn")</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="home-footer">
+    <p class="home-footer-copy">@Lang.T("home.footer.copy")</p>
+    <nav class="home-footer-links">
+        <a href="#">@Lang.T("home.footer.about")</a>
+        <a href="#">@Lang.T("home.footer.privacy")</a>
+        <a href="#">@Lang.T("home.footer.terms")</a>
+        <a href="#">@Lang.T("home.footer.contact")</a>
+    </nav>
+</footer>

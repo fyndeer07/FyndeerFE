@@ -10,6 +10,7 @@ public record Professional(
     int YearsOfExperience,
     string? LicenseNumber,
     List<string> Languages,
+    List<string> Specialties,
     string Phone,
     string Email,
     string? Website,
@@ -20,5 +21,10 @@ public record Professional(
     bool IsVerified,
     double Rating,
     int ReviewCount,
-    List<Review> Reviews
+    List<Review> Reviews,
+    string? LicenseState = null,
+    string? Brokerage = null,
+    bool IsAcceptingClients = true,
+    string? WorkingHours = null,
+    TrackRecord? TrackRecord = null
 );

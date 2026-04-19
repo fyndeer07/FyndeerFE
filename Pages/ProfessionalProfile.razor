@@ -1,0 +1,309 @@
+@page "/professionals/{Slug}"
+
+@if (_professional is null && _loaded)
+{
+    <div class="pp-notfound">
+        <MudIcon Icon="@Icons.Material.Outlined.PersonOff" Style="font-size:48px; color:#DDDDDD;" />
+        <h2 class="pp-notfound-title">@Lang.T("prof.notFound.title")</h2>
+        <p class="pp-notfound-body">@Lang.T("prof.notFound.body")</p>
+        <a href="/professionals" class="pp-notfound-link">@Lang.T("prof.notFound.link")</a>
+    </div>
+}
+else if (_professional is not null)
+{
+    <div class="pp-page">
+
+        <!-- BREADCRUMB -->
+        <nav class="pp-breadcrumb">
+            <a href="/" class="pp-breadcrumb-link">@Lang.T("nav.home")</a>
+            <span class="pp-breadcrumb-sep">·</span>
+            <a href="/professionals?category=@_professional.CategoryId" class="pp-breadcrumb-link">@_professional.CategoryName</a>
+            <span class="pp-breadcrumb-sep">·</span>
+            <span class="pp-breadcrumb-current">@_professional.FullName</span>
+        </nav>
+
+        <!-- PROFILE HEADER -->
+        <div class="pp-header">
+            <div class="pp-header-inner">
+                <div class="pp-avatar-wrap">
+                    @if (_professional.IsSponsored)
+                    {
+                        <span class="pp-badge-sponsored">@Lang.T("prof.sponsored")</span>
+                    }
+                    <div class="pp-avatar" style="background-color:@_avatarBg;">@_initials</div>
+                </div>
+
+                <div class="pp-header-info">
+                    <div class="pp-name-row">
+                        <h1 class="pp-name">@_professional.FullName</h1>
+                    </div>
+                    <p class="pp-title">@_professional.Title · @_professional.ServiceArea · @_professional.YearsOfExperience @Lang.T("prof.experience")</p>
+
+                    <div class="pp-tags">
+                        @foreach (var lang in _professional.Languages)
+                        {
+                            <span class="pp-tag pp-tag-lang">@lang</span>
+                        }
+                        @foreach (var spec in _professional.Specialties)
+                        {
+                            <span class="pp-tag pp-tag-spec">@spec</span>
+                        }
+                    </div>
+
+                    <div class="pp-rating-row">
+                        <span class="pp-stars">@_starsDisplay</span>
+                        <span class="pp-rating-val">@_professional.Rating.ToString("F1")</span>
+                        <span class="pp-review-count">@_professional.ReviewCount @Lang.T("prof.reviews")</span>
+                        @if (_professional.IsVerified)
+                        {
+                            <span class="pp-badge-verified">
+                                <MudIcon Icon="@Icons.Material.Filled.Verified" Style="font-size:13px; color:#0F6E56;" />
+                                @Lang.T("prof.verified") @_professional.CategoryName.Split('/')[0].Trim().ToLower()
+                            </span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BODY: MAIN + SIDEBAR -->
+        <div class="pp-body">
+
+            <div class="pp-main">
+
+                <!-- ABOUT -->
+                <section class="pp-section">
+                    <h2 class="pp-section-label">@Lang.T("prof.about") @GetFirstName()</h2>
+                    <p class="pp-bio">@_professional.Bio</p>
+                </section>
+
+                <!-- PRACTICE DETAILS -->
+                <section class="pp-section">
+                    <h2 class="pp-section-label">@Lang.T("prof.details")</h2>
+                    <dl class="pp-details">
+                        @if (_professional.LicenseNumber is not null)
+                        {
+                            <div class="pp-detail-row">
+                                <dt>@Lang.T("prof.detail.license")</dt>
+                                <dd>#@_professional.LicenseNumber</dd>
+                            </div>
+                        }
+                        @if (_professional.LicenseState is not null)
+                        {
+                            <div class="pp-detail-row">
+                                <dt>@Lang.T("prof.detail.state")</dt>
+                                <dd>@_professional.LicenseState</dd>
+                            </div>
+                        }
+                        @if (_professional.Brokerage is not null)
+                        {
+                            <div class="pp-detail-row">
+                                <dt>@Lang.T("prof.detail.brokerage")</dt>
+                                <dd>@_professional.Brokerage</dd>
+                            </div>
+                        }
+                        <div class="pp-detail-row">
+                            <dt>@Lang.T("prof.detail.area")</dt>
+                            <dd>@_professional.ServiceArea</dd>
+                        </div>
+                        <div class="pp-detail-row">
+                            <dt>@Lang.T("prof.detail.languages")</dt>
+                            <dd>@string.Join(" · ", _professional.Languages)</dd>
+                        </div>
+                        <div class="pp-detail-row">
+                            <dt>@Lang.T("prof.detail.specialties")</dt>
+                            <dd>@string.Join(" · ", _professional.Specialties)</dd>
+                        </div>
+                        <div class="pp-detail-row">
+                            <dt>@Lang.T("prof.detail.years")</dt>
+                            <dd>@_professional.YearsOfExperience @Lang.T("prof.experience")</dd>
+                        </div>
+                        <div class="pp-detail-row">
+                            <dt>@Lang.T("prof.detail.accepting")</dt>
+                            <dd class="@(_professional.IsAcceptingClients ? "pp-accepting-yes" : "pp-accepting-no")">
+                                @(_professional.IsAcceptingClients ? Lang.T("prof.accepting.yes") : Lang.T("prof.accepting.no"))
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <!-- TRACK RECORD (realtors) -->
+                @if (_professional.TrackRecord is { } tr)
+                {
+                    <section class="pp-section">
+                        <h2 class="pp-section-label">@Lang.T("prof.track")</h2>
+                        <div class="pp-track-grid">
+                            <div class="pp-track-stat">
+                                <span class="pp-track-value">@tr.HomesSold+</span>
+                                <span class="pp-track-label">@Lang.T("prof.track.homesSold")</span>
+                            </div>
+                            <div class="pp-track-stat">
+                                <span class="pp-track-value">@tr.AvgDaysOnMarket</span>
+                                <span class="pp-track-label">@Lang.T("prof.track.avgDays")</span>
+                            </div>
+                            <div class="pp-track-stat">
+                                <span class="pp-track-value pp-track-value--green">@((tr.SaleToListRatio * 100).ToString("F1"))%</span>
+                                <span class="pp-track-label">@Lang.T("prof.track.saleList")</span>
+                            </div>
+                            <div class="pp-track-stat">
+                                <span class="pp-track-value">@FormatPriceRange(tr.PriceRangeMin, tr.PriceRangeMax)</span>
+                                <span class="pp-track-label">@Lang.T("prof.track.priceRange")</span>
+                            </div>
+                            <div class="pp-track-stat">
+                                <span class="pp-track-value">@string.Join(" · ", tr.PrimaryCounties)</span>
+                                <span class="pp-track-label">@Lang.T("prof.track.counties")</span>
+                            </div>
+                            <div class="pp-track-stat">
+                                <span class="pp-track-value">@tr.CommunityClients</span>
+                                <span class="pp-track-label">@Lang.T("prof.track.community")</span>
+                            </div>
+                        </div>
+                    </section>
+                }
+
+                <!-- REVIEWS -->
+                @if (_professional.Reviews.Count > 0)
+                {
+                    <section class="pp-section">
+                        <h2 class="pp-section-label">@Lang.T("prof.communityReviews") (@_professional.ReviewCount)</h2>
+                        <div class="pp-reviews">
+                            @foreach (var review in _professional.Reviews)
+                            {
+                                <div class="pp-review-card">
+                                    <div class="pp-review-header">
+                                        <div class="pp-reviewer-avatar">@review.ReviewerName[0]</div>
+                                        <div class="pp-reviewer-meta">
+                                            <p class="pp-reviewer-name">
+                                                @review.ReviewerName
+                                                @if (review.IsVerified)
+                                                {
+                                                    <span class="pp-reviewer-verified">@Lang.T("prof.reviewVerified")</span>
+                                                }
+                                            </p>
+                                            <p class="pp-review-date">@review.CreatedAt.ToString("MMMM yyyy")</p>
+                                        </div>
+                                        <span class="pp-review-stars">@GetStars(review.Rating)</span>
+                                    </div>
+                                    <p class="pp-review-comment">"@review.Comment"</p>
+                                </div>
+                            }
+                        </div>
+                        @if (_professional.ReviewCount > _professional.Reviews.Count)
+                        {
+                            <div class="pp-reviews-footer">
+                                <button class="pp-view-all-btn">@Lang.T("prof.viewAllReviews", _professional.ReviewCount)</button>
+                            </div>
+                        }
+                    </section>
+                }
+            </div>
+
+            <!-- CONTACT SIDEBAR -->
+            <aside class="pp-sidebar">
+                <div class="pp-contact-card">
+
+                    <p class="pp-contact-title">@Lang.T("prof.contact") @GetFirstName()</p>
+
+                    <div class="pp-contact-actions">
+                        <a href="tel:@_professional.Phone"
+                           class="pp-btn pp-btn-call"
+                           @onclick="@LogPhoneClick">
+                            <MudIcon Icon="@Icons.Material.Outlined.Phone" Style="font-size:18px;" />
+                            @Lang.T("prof.callNow")
+                        </a>
+                        <button class="pp-btn pp-btn-message" @onclick="@OpenContactModal">
+                            <MudIcon Icon="@Icons.Material.Outlined.ChatBubbleOutline" Style="font-size:18px;" />
+                            @Lang.T("prof.sendMessage")
+                        </button>
+                    </div>
+
+                    <div class="pp-contact-info">
+                        <div class="pp-contact-info-row">
+                            <MudIcon Icon="@Icons.Material.Outlined.Phone" Style="font-size:15px; color:#999999;" />
+                            <span>@_professional.Phone</span>
+                        </div>
+                        <div class="pp-contact-info-row">
+                            <MudIcon Icon="@Icons.Material.Outlined.Email" Style="font-size:15px; color:#999999;" />
+                            <a href="mailto:@_professional.Email" class="pp-info-link" @onclick="@LogEmailClick">@_professional.Email</a>
+                        </div>
+                        <div class="pp-contact-info-row">
+                            <MudIcon Icon="@Icons.Material.Outlined.LocationOn" Style="font-size:15px; color:#999999;" />
+                            <span>@_professional.ServiceArea</span>
+                        </div>
+                        @if (_professional.WorkingHours is not null)
+                        {
+                            <div class="pp-contact-info-row">
+                                <MudIcon Icon="@Icons.Material.Outlined.AccessTime" Style="font-size:15px; color:#999999;" />
+                                <span>@_professional.WorkingHours</span>
+                            </div>
+                        }
+                    </div>
+
+                    @if (_professional.TrackRecord is { } trSidebar)
+                    {
+                        <div class="pp-sidebar-stats">
+                            <div class="pp-sidebar-stat">
+                                <span class="pp-sidebar-stat-value">@trSidebar.HomesSold+</span>
+                                <span class="pp-sidebar-stat-label">@Lang.T("prof.stat.homesSold")</span>
+                            </div>
+                            <div class="pp-sidebar-stat-divider"></div>
+                            <div class="pp-sidebar-stat">
+                                <span class="pp-sidebar-stat-value">@_professional.YearsOfExperience<sup>yr</sup></span>
+                                <span class="pp-sidebar-stat-label">@Lang.T("prof.stat.experience")</span>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="pp-sidebar-stats">
+                            <div class="pp-sidebar-stat">
+                                <span class="pp-sidebar-stat-value">@_professional.YearsOfExperience<sup>yr</sup></span>
+                                <span class="pp-sidebar-stat-label">@Lang.T("prof.stat.experience")</span>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="pp-referral-box">
+                        <p class="pp-referral-text">@Lang.T("prof.referralText", _professional.CategoryName.Split('/')[0].Trim().ToLower(), _professional.ServiceArea.Split('·')[0].Trim())</p>
+                        <a href="@GetWhatsAppShareUrl()" target="_blank" rel="noopener noreferrer" class="pp-btn pp-btn-whatsapp">
+                            <MudIcon Icon="@Icons.Material.Outlined.Share" Style="font-size:16px;" />
+                            @Lang.T("prof.shareWhatsApp")
+                        </a>
+                    </div>
+
+                    @if (_professional.Website is not null)
+                    {
+                        <a href="@_professional.Website" target="_blank" rel="noopener noreferrer" class="pp-website-link">
+                            @Lang.T("prof.visitWebsite")
+                        </a>
+                    }
+
+                    @if (_relatedProfessionals.Count > 0)
+                    {
+                        <div class="pp-related">
+                            <p class="pp-related-title">@Lang.T("prof.related", _professional.CategoryName.Split('/')[0].Trim())</p>
+                            @foreach (var rel in _relatedProfessionals)
+                            {
+                                <a href="/professionals/@rel.Slug" class="pp-related-item">
+                                    <div class="pp-related-avatar" style="background-color:@FyndeerTheme.AvatarColors.ForCategory(rel.CategoryId);">
+                                        @GetRelatedInitials(rel.FullName)
+                                    </div>
+                                    <div class="pp-related-info">
+                                        <span class="pp-related-name">@rel.FullName</span>
+                                        <span class="pp-related-sub">@rel.Title · @rel.ServiceArea.Split('·')[0].Trim()</span>
+                                        <span class="pp-related-rating">
+                                            <span class="pp-related-stars">★★★★★</span>
+                                            @rel.Rating.ToString("F1") (@rel.ReviewCount)
+                                        </span>
+                                    </div>
+                                    <MudIcon Icon="@Icons.Material.Outlined.ChevronRight" Style="font-size:18px; color:#CCCCCC; flex-shrink:0;" />
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </aside>
+
+        </div>
+    </div>
+}

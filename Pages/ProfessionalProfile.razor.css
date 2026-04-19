@@ -1,0 +1,757 @@
+/* ── Page shell ─────────────────────────────────────────── */
+.pp-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 24px 64px;
+}
+
+/* ── Breadcrumb ──────────────────────────────────────────── */
+.pp-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.pp-breadcrumb-link {
+    color: #185FA5;
+    text-decoration: none;
+}
+
+    .pp-breadcrumb-link:hover {
+        text-decoration: underline;
+    }
+
+.pp-breadcrumb-sep {
+    color: #CCCCCC;
+}
+
+.pp-breadcrumb-current {
+    color: #666666;
+}
+
+/* ── Profile header ──────────────────────────────────────── */
+.pp-header {
+    background: #FFFFFF;
+    border: 0.5px solid #DDDDDD;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.pp-header-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.pp-avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.pp-badge-sponsored {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    background-color: #E6F1FB;
+    color: #185FA5;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.pp-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 500;
+    color: #444444;
+}
+
+.pp-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pp-name-row {
+    margin-bottom: 2px;
+}
+
+.pp-name {
+    font-size: 22px;
+    font-weight: 600;
+    color: #222222;
+    margin: 0;
+}
+
+.pp-title {
+    font-size: 13px;
+    color: #666666;
+    margin: 0 0 10px;
+}
+
+/* ── Tags ────────────────────────────────────────────────── */
+.pp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.pp-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.pp-tag-lang {
+    background-color: #E6F1FB;
+    color: #185FA5;
+}
+
+.pp-tag-spec {
+    background-color: #F5F5F5;
+    color: #444444;
+}
+
+/* ── Rating row ──────────────────────────────────────────── */
+.pp-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pp-stars {
+    color: #EF9F27;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.pp-rating-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.pp-review-count {
+    font-size: 13px;
+    color: #185FA5;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.pp-badge-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    background-color: #E1F5EE;
+    color: #0F6E56;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ── Body layout ─────────────────────────────────────────── */
+.pp-body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+}
+
+/* ── Main sections ───────────────────────────────────────── */
+.pp-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pp-section {
+    background: #FFFFFF;
+    border: 0.5px solid #DDDDDD;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.pp-section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #999999;
+    margin: 0 0 16px;
+}
+
+.pp-bio {
+    font-size: 14px;
+    color: #444444;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* ── Details dl ──────────────────────────────────────────── */
+.pp-details {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.pp-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 0.5px solid #F0F0F0;
+}
+
+    .pp-detail-row:first-child {
+        padding-top: 0;
+    }
+
+    .pp-detail-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .pp-detail-row dt {
+        font-size: 13px;
+        color: #999999;
+        min-width: 140px;
+    }
+
+    .pp-detail-row dd {
+        font-size: 13px;
+        color: #222222;
+        margin: 0;
+        text-align: right;
+    }
+
+.pp-accepting-yes {
+    color: #1D9E75 !important;
+    font-weight: 500;
+}
+
+.pp-accepting-no {
+    color: #999999 !important;
+}
+
+/* ── Track Record ────────────────────────────────────────── */
+.pp-track-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 0.5px solid #EEEEEE;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pp-track-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border-right: 0.5px solid #EEEEEE;
+    border-bottom: 0.5px solid #EEEEEE;
+}
+
+    .pp-track-stat:nth-child(3n) {
+        border-right: none;
+    }
+
+    .pp-track-stat:nth-last-child(-n+3) {
+        border-bottom: none;
+    }
+
+.pp-track-value {
+    font-size: 22px;
+    font-weight: 600;
+    color: #222222;
+    line-height: 1.2;
+}
+
+.pp-track-value--green {
+    color: #1D9E75;
+}
+
+.pp-track-label {
+    font-size: 11px;
+    color: #999999;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ── Reviews ─────────────────────────────────────────────── */
+.pp-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.pp-review-card {
+    padding: 16px 0;
+    border-bottom: 0.5px solid #F0F0F0;
+}
+
+    .pp-review-card:first-child {
+        padding-top: 0;
+    }
+
+    .pp-review-card:last-child {
+        border-bottom: none;
+    }
+
+.pp-review-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.pp-reviewer-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #E6F1FB;
+    color: #185FA5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.pp-reviewer-meta {
+    flex: 1;
+}
+
+.pp-reviewer-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #222222;
+    margin: 0 0 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pp-reviewer-verified {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    background-color: #E1F5EE;
+    color: #0F6E56;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.pp-review-date {
+    font-size: 12px;
+    color: #999999;
+    margin: 0;
+}
+
+.pp-review-stars {
+    margin-left: auto;
+    color: #EF9F27;
+    font-size: 13px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.pp-review-comment {
+    font-size: 13px;
+    color: #444444;
+    line-height: 1.65;
+    margin: 0;
+    font-style: italic;
+}
+
+.pp-reviews-footer {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.pp-view-all-btn {
+    padding: 9px 20px;
+    background: #FFFFFF;
+    border: 0.5px solid #DDDDDD;
+    border-radius: 8px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13px;
+    color: #444444;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+    .pp-view-all-btn:hover {
+        border-color: #999999;
+    }
+
+/* ── Contact sidebar ─────────────────────────────────────── */
+.pp-sidebar {
+    position: sticky;
+    top: 80px;
+}
+
+.pp-contact-card {
+    background: #FFFFFF;
+    border: 0.5px solid #DDDDDD;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pp-contact-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222222;
+    margin: 0;
+}
+
+.pp-contact-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+    border: none;
+    width: 100%;
+}
+
+.pp-btn-call {
+    background-color: #185FA5;
+    color: #FFFFFF;
+}
+
+    .pp-btn-call:hover {
+        background-color: #0C447C;
+        color: #FFFFFF;
+    }
+
+.pp-btn-message {
+    background-color: #FFFFFF;
+    color: #185FA5;
+    border: 0.5px solid #185FA5;
+}
+
+    .pp-btn-message:hover {
+        background-color: #E6F1FB;
+    }
+
+/* ── Contact info list ───────────────────────────────────── */
+.pp-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pp-contact-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: #444444;
+}
+
+.pp-info-link {
+    color: #444444;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+    .pp-info-link:hover {
+        color: #185FA5;
+    }
+
+/* ── Sidebar stats ───────────────────────────────────────── */
+.pp-sidebar-stats {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 12px 0;
+    border-top: 0.5px solid #F0F0F0;
+    border-bottom: 0.5px solid #F0F0F0;
+}
+
+.pp-sidebar-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.pp-sidebar-stat-divider {
+    width: 0.5px;
+    height: 32px;
+    background-color: #EEEEEE;
+    flex-shrink: 0;
+}
+
+.pp-sidebar-stat-value {
+    font-size: 22px;
+    font-weight: 600;
+    color: #222222;
+    line-height: 1.2;
+}
+
+    .pp-sidebar-stat-value sup {
+        font-size: 12px;
+        font-weight: 500;
+        color: #666666;
+    }
+
+.pp-sidebar-stat-label {
+    font-size: 11px;
+    color: #999999;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ── Referral / WhatsApp ─────────────────────────────────── */
+.pp-referral-box {
+    background-color: #F8F8F8;
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pp-referral-text {
+    font-size: 12px;
+    color: #666666;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.pp-btn-whatsapp {
+    background-color: #FFFFFF;
+    color: #1D9E75;
+    border: 0.5px solid #1D9E75;
+    font-size: 13px;
+    padding: 9px 14px;
+}
+
+    .pp-btn-whatsapp:hover {
+        background-color: #E1F5EE;
+    }
+
+.pp-website-link {
+    font-size: 13px;
+    color: #185FA5;
+    text-decoration: none;
+    text-align: center;
+}
+
+    .pp-website-link:hover {
+        text-decoration: underline;
+    }
+
+/* ── Related professionals ───────────────────────────────── */
+.pp-related {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 0.5px solid #F0F0F0;
+    padding-top: 16px;
+}
+
+.pp-related-title {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #999999;
+    margin: 0 0 12px;
+}
+
+.pp-related-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    text-decoration: none;
+    border-bottom: 0.5px solid #F5F5F5;
+}
+
+    .pp-related-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .pp-related-item:hover .pp-related-name {
+        color: #185FA5;
+    }
+
+.pp-related-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: #444444;
+    flex-shrink: 0;
+}
+
+.pp-related-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.pp-related-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #222222;
+    transition: color 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pp-related-sub {
+    font-size: 11px;
+    color: #999999;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pp-related-rating {
+    font-size: 11px;
+    color: #666666;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.pp-related-stars {
+    color: #EF9F27;
+    font-size: 11px;
+}
+
+/* ── 404 state ───────────────────────────────────────────── */
+.pp-notfound {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 80px 24px;
+    text-align: center;
+}
+
+.pp-notfound-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: #222222;
+    margin: 0;
+}
+
+.pp-notfound-body {
+    font-size: 14px;
+    color: #666666;
+    margin: 0;
+}
+
+.pp-notfound-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 10px 20px;
+    background-color: #185FA5;
+    color: #FFFFFF;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+    .pp-notfound-link:hover {
+        background-color: #0C447C;
+        color: #FFFFFF;
+    }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .pp-body {
+        grid-template-columns: 1fr 260px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pp-body {
+        grid-template-columns: 1fr;
+    }
+
+    .pp-sidebar {
+        position: static;
+        order: -1;
+    }
+
+    .pp-detail-row {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .pp-detail-row dd {
+        text-align: left;
+    }
+
+    .pp-track-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .pp-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pp-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 16px;
+    }
+
+    .pp-track-grid {
+        grid-template-columns: 1fr;
+    }
+}

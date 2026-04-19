@@ -50,3 +50,69 @@
         background-color: #0C447C;
         color: #FFFFFF;
     }
+
+/* ── Search bar (Directory page) ─────────────────────────── */
+.appbar-search-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #F5F5F5;
+    border: 0.5px solid #DDDDDD;
+    border-radius: 20px;
+    padding: 0 14px;
+    height: 38px;
+    margin: 0 16px;
+    max-width: 480px;
+}
+
+.appbar-search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    color: #222222;
+    outline: none;
+}
+
+    .appbar-search-input::placeholder {
+        color: #999999;
+    }
+
+.appbar-cta-compact {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ── Language toggle ─────────────────────────────────────── */
+.appbar-lang-toggle {
+    display: flex;
+    align-items: center;
+    background: #F5F5F5;
+    border-radius: 6px;
+    padding: 3px;
+    gap: 2px;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.appbar-lang-btn {
+    padding: 4px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #888888;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    line-height: 1;
+}
+
+.appbar-lang-btn--active {
+    background: #FFFFFF;
+    color: #185FA5;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}

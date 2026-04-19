@@ -1,0 +1,53 @@
+<MudDialog>
+    <TitleContent>
+        <span class="cm-title">@Lang.T("prof.sendMessage") @ProfessionalName</span>
+    </TitleContent>
+    <DialogContent>
+        @if (_submitted)
+        {
+            <div class="cm-success">
+                <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Style="color:#1D9E75; font-size:40px;" />
+                <p class="cm-success-text">@Lang.T("modal.success.body")</p>
+            </div>
+        }
+        else
+        {
+            <EditForm Model="@_form" OnValidSubmit="@HandleSubmit">
+                <DataAnnotationsValidator />
+                <div class="cm-fields">
+                    <div class="cm-field">
+                        <label class="cm-label">@Lang.T("modal.name.label") <span class="cm-required">*</span></label>
+                        <InputText @bind-Value="_form.Name" placeholder="@Lang.T("modal.name.placeholder")" class="cm-input" />
+                        <ValidationMessage For="@(() => _form.Name)" class="cm-error" />
+                    </div>
+                    <div class="cm-field">
+                        <label class="cm-label">@Lang.T("modal.email.label") <span class="cm-required">*</span></label>
+                        <InputText @bind-Value="_form.Email" placeholder="@Lang.T("modal.email.placeholder")" class="cm-input" />
+                        <ValidationMessage For="@(() => _form.Email)" class="cm-error" />
+                    </div>
+                    <div class="cm-field">
+                        <label class="cm-label">@Lang.T("modal.message.label") <span class="cm-required">*</span></label>
+                        <InputTextArea @bind-Value="_form.Message"
+                                       placeholder="@Lang.T("modal.message.placeholder")"
+                                       class="cm-textarea"
+                                       rows="4" />
+                        <ValidationMessage For="@(() => _form.Message)" class="cm-error" />
+                    </div>
+                </div>
+                <div class="cm-actions">
+                    <button type="button" class="cm-cancel-btn" @onclick="@MudDialog.Cancel">@Lang.T("modal.cancel")</button>
+                    <button type="submit" class="cm-submit-btn" disabled="@_submitting">
+                        @if (_submitting)
+                        {
+                            <MudProgressCircular Size="Size.Small" Indeterminate="true" Style="color:white;" />
+                        }
+                        else
+                        {
+                            <span>@Lang.T("modal.send")</span>
+                        }
+                    </button>
+                </div>
+            </EditForm>
+        }
+    </DialogContent>
+</MudDialog>

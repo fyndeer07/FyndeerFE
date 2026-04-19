@@ -34,6 +34,11 @@ public class SignupFormModel
     [Required(ErrorMessage = "Service area is required.")]
     public string ServiceArea { get; set; } = "";
 
+    public bool IsAcceptingClients { get; set; } = true;
+    public bool AvailableForConsultations { get; set; } = true;
+    public bool IsVirtualAvailable { get; set; }
+    public bool WeekendAvailability { get; set; }
+
     [Required(ErrorMessage = "Bio is required.")]
     public string Bio { get; set; } = "";
 

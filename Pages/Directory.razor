@@ -1,0 +1,84 @@
+@page "/professionals"
+@implements IDisposable
+
+<div class="dir-page">
+
+    <aside class="dir-sidebar">
+        <div class="dir-filter-group">
+            <span class="dir-filter-label">@Lang.T("dir.cat.label")</span>
+            <div class="dir-cat-pills">
+                @foreach (var cat in _categories)
+                {
+                    <button class="@GetCatPillClass(cat.Id)" @onclick="@(() => ToggleCategory(cat.Id))">
+                        @cat.Name
+                    </button>
+                }
+            </div>
+        </div>
+
+        <div class="dir-filter-group">
+            <span class="dir-filter-label">@Lang.T("dir.lang.label")</span>
+            <div class="dir-check-list">
+                @foreach (var lang in _availableLanguages)
+                {
+                    <label class="dir-check-label">
+                        <input type="checkbox"
+                               checked="@_selectedLanguages.Contains(lang)"
+                               @onchange="@(() => ToggleLanguage(lang))"
+                               class="dir-checkbox" />
+                        @lang
+                    </label>
+                }
+            </div>
+        </div>
+
+        <div class="dir-filter-group">
+            <span class="dir-filter-label">@Lang.T("dir.area.label")</span>
+            <div class="dir-check-list">
+                @foreach (var area in _availableAreas)
+                {
+                    <label class="dir-check-label">
+                        <input type="checkbox"
+                               checked="@_selectedAreas.Contains(area)"
+                               @onchange="@(() => ToggleArea(area))"
+                               class="dir-checkbox" />
+                        @area
+                    </label>
+                }
+            </div>
+        </div>
+    </aside>
+
+    <main class="dir-main">
+        <div class="dir-result-bar">
+            <p class="dir-result-count">
+                @Lang.T("dir.showing") <strong>@_filtered.Count @_categoryLabel</strong> @Lang.T("dir.in")
+            </p>
+            <select class="dir-sort-select"
+                    value="@_sortOrder"
+                    @onchange="@(e => { _sortOrder = e.Value?.ToString() ?? "reviewed"; ApplyFilters(); })">
+                <option value="reviewed">@Lang.T("dir.sort.reviewed")</option>
+                <option value="experience">@Lang.T("dir.sort.experience")</option>
+                <option value="az">@Lang.T("dir.sort.az")</option>
+            </select>
+        </div>
+
+        <div class="dir-cards">
+            @if (_filtered.Count == 0)
+            {
+                <div class="dir-empty">
+                    <MudIcon Icon="@Icons.Material.Outlined.SearchOff" Style="font-size:40px; color:#DDDDDD;" />
+                    <p>@Lang.T("dir.empty")</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var prof in _filtered)
+                {
+                    <ProfessionalCard Professional="@prof" OnViewProfile="@HandleViewProfile" />
+                }
+            }
+        </div>
+    </main>
+
+</div>

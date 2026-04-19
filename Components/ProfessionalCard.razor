@@ -1,0 +1,48 @@
+<article class="pc-card">
+    <div class="pc-layout">
+        <div class="pc-left">
+            @if (Professional.IsSponsored)
+            {
+                <span class="pc-badge-sponsored">@Lang.T("card.sponsored")</span>
+            }
+            <div class="pc-avatar" style="background-color:@_avatarBg;">
+                @_initials
+            </div>
+        </div>
+
+        <div class="pc-right">
+            <div class="pc-top-row">
+                <div class="pc-identity">
+                    <h3 class="pc-name">@Professional.FullName</h3>
+                    <p class="pc-subtitle">
+                        @Professional.Title · @Professional.YearsOfExperience @Lang.T("card.experience")
+                    </p>
+                </div>
+                <div class="pc-rating">
+                    <span class="pc-stars">@_starsDisplay</span>
+                    <span class="pc-rating-val">@Professional.Rating.ToString("F1")</span>
+                    <span class="pc-review-count">(@Professional.ReviewCount)</span>
+                </div>
+            </div>
+
+            <div class="pc-tags">
+                @foreach (var tag in _allTags)
+                {
+                    <span class="pc-tag">@tag</span>
+                }
+            </div>
+
+            <p class="pc-bio">@Professional.Bio</p>
+
+            <div class="pc-footer">
+                <span class="pc-location">
+                    <span class="pc-location-dot"></span>
+                    @Professional.ServiceArea · @Lang.T("card.license")@Professional.LicenseNumber
+                </span>
+                <button class="pc-view-btn" @onclick="@HandleViewProfile">
+                    @Lang.T("card.viewProfile")
+                </button>
+            </div>
+        </div>
+    </div>
+</article>
