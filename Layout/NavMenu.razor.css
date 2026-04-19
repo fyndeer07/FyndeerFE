@@ -1,0 +1,108 @@
+.nm-drawer {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #FFFFFF;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.nm-header {
+    padding: 20px 20px 16px;
+    border-bottom: 0.5px solid #EEEEEE;
+}
+
+.nm-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.nm-fynd {
+    color: #185FA5;
+}
+
+.nm-eer {
+    color: #1D9E75;
+}
+
+.nm-tagline {
+    margin: 4px 0 0;
+    font-size: 11px;
+    color: #AAAAAA;
+    font-weight: 400;
+}
+
+/* ── Nav links ───────────────────────────────────────────── */
+.nm-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 12px 0;
+}
+
+.nm-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    color: #444444;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+    .nm-item:hover {
+        background-color: #F5F5F5;
+        color: #222222;
+    }
+
+.nm-item--active {
+    background-color: #E6F1FB !important;
+    color: #185FA5 !important;
+    font-weight: 500;
+}
+
+/* ── Spacer ──────────────────────────────────────────────── */
+.nm-spacer {
+    flex: 1;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.nm-footer {
+    padding: 12px 12px 20px;
+    border-top: 0.5px solid #EEEEEE;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nm-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background-color: #185FA5;
+    color: #FFFFFF;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.15s;
+}
+
+    .nm-cta:hover {
+        background-color: #0C447C;
+        color: #FFFFFF;
+    }
+
+.nm-copy {
+    margin: 0;
+    font-size: 11px;
+    color: #CCCCCC;
+    text-align: center;
+}

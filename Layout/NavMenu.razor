@@ -1,5 +1,31 @@
-<MudNavMenu>
-    <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Home">@Lang.T("nav.home")</MudNavLink>
-    <MudNavLink Href="/professionals" Icon="@Icons.Material.Outlined.Search">@Lang.T("nav.find")</MudNavLink>
-    <MudNavLink Href="/list-your-practice" Icon="@Icons.Material.Outlined.AddBusiness">@Lang.T("nav.list")</MudNavLink>
-</MudNavMenu>
+<div class="nm-drawer">
+
+    <div class="nm-header">
+        <a href="/" class="nm-logo">
+            <span class="nm-fynd">fynd</span><span class="nm-eer">eer</span>
+        </a>
+        <p class="nm-tagline">Nepali community · Fairfax County</p>
+    </div>
+
+    <nav class="nm-nav">
+        <NavLink href="/" class="nm-item" Match="NavLinkMatch.All" ActiveClass="nm-item--active">
+            <MudIcon Icon="@Icons.Material.Outlined.Home" Style="font-size:18px; flex-shrink:0;" />
+            <span>@Lang.T("nav.home")</span>
+        </NavLink>
+        <NavLink href="/professionals" class="nm-item" ActiveClass="nm-item--active">
+            <MudIcon Icon="@Icons.Material.Outlined.Search" Style="font-size:18px; flex-shrink:0;" />
+            <span>@Lang.T("nav.find")</span>
+        </NavLink>
+    </nav>
+
+    <div class="nm-spacer"></div>
+
+    <div class="nm-footer">
+        <a href="/list-your-practice" class="nm-cta">
+            <MudIcon Icon="@Icons.Material.Outlined.AddBusiness" Style="font-size:18px; flex-shrink:0;" />
+            @Lang.T("nav.list")
+        </a>
+        <p class="nm-copy">© 2026 Fyndeer.com</p>
+    </div>
+
+</div>

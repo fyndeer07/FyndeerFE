@@ -1,41 +1,26 @@
-<MudAppBar Elevation="0" Dense="false" Style="border-bottom: 0.5px solid #DDDDDD; background-color: #FFFFFF; color: #222222;">
+<MudAppBar Elevation="0" Dense="false" Style="border-bottom: 1px solid #EBEBEB; background-color: #FFFFFF; color: #222222;">
+
     <MudIconButton Icon="@Icons.Material.Filled.Menu"
                    Color="Color.Default"
                    Edge="Edge.Start"
                    OnClick="@OnMenuClick" />
+
     <a href="/" class="appbar-logo">
         <span class="logo-fynd">fynd</span><span class="logo-eer">eer</span>
     </a>
 
-    @if (AppBarService.ShowSearch)
-    {
-        <div class="appbar-search-wrap">
-            <MudIcon Icon="@Icons.Material.Outlined.Search" Style="color:#999999; font-size:18px; flex-shrink:0;" />
-            <input type="text"
-                   class="appbar-search-input"
-                   value="@AppBarService.SearchText"
-                   @oninput="@(e => AppBarService.SetSearchText(e.Value?.ToString()))"
-                   @onkeydown="@HandleSearchKeyDown"
-                   placeholder="@Lang.T("common.appbar.search")" />
-        </div>
-        <a href="/list-your-practice" class="appbar-nav-cta appbar-cta-compact">@Lang.T("nav.listShort")</a>
-    }
-    else
-    {
-        <MudSpacer />
-        <MudHidden Breakpoint="Breakpoint.SmAndDown">
-            <nav class="appbar-nav">
-                <a href="/professionals" class="appbar-nav-link">@Lang.T("nav.findShort")</a>
-                <a href="/list-your-practice" class="appbar-nav-cta">@Lang.T("nav.listShort")</a>
-            </nav>
-        </MudHidden>
-        <MudHidden Breakpoint="Breakpoint.MdAndUp">
-            <a href="/list-your-practice" class="appbar-nav-cta">@Lang.T("nav.listShort")</a>
-        </MudHidden>
-        <MudIconButton Icon="@(IsDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
-                       Color="Color.Default"
-                       OnClick="@OnDarkModeToggle" />
-    }
+    <MudSpacer />
+
+    <MudHidden Breakpoint="Breakpoint.SmAndDown">
+        <nav class="appbar-nav">
+            <a href="/professionals" class="appbar-nav-link @(IsActive("/professionals") ? "appbar-nav-link--active" : "")">
+                @Lang.T("nav.findShort")
+            </a>
+            <a href="/list-your-practice" class="appbar-nav-cta @(IsActive("/list-your-practice") ? "appbar-nav-cta--active" : "")">
+                @Lang.T("nav.listShort")
+            </a>
+        </nav>
+    </MudHidden>
 
     <div class="appbar-lang-toggle">
         <button class="appbar-lang-btn @(Lang.CurrentLanguage == "en" ? "appbar-lang-btn--active" : "")"
@@ -43,4 +28,5 @@
         <button class="appbar-lang-btn @(Lang.CurrentLanguage == "ne" ? "appbar-lang-btn--active" : "")"
                 @onclick='() => SwitchLanguage("ne")'>NP</button>
     </div>
+
 </MudAppBar>

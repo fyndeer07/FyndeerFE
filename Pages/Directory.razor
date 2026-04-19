@@ -1,58 +1,154 @@
 @page "/professionals"
-@implements IDisposable
 
 <div class="dir-page">
 
+    <!-- FILTER SIDEBAR -->
     <aside class="dir-sidebar">
+
+        <div class="dir-sidebar-header">
+            <span class="dir-sidebar-title">Filters</span>
+            @if (HasActiveFilters)
+            {
+                <button class="dir-clear-all" @onclick="ClearAllFilters">Clear all</button>
+            }
+        </div>
+
+        <!-- CATEGORY -->
         <div class="dir-filter-group">
-            <span class="dir-filter-label">@Lang.T("dir.cat.label")</span>
+            <div class="dir-filter-label-row">
+                <span class="dir-filter-label">@Lang.T("dir.cat.label")</span>
+                @if (_selectedCategoryId is not null)
+                {
+                    <span class="dir-filter-badge">1</span>
+                }
+            </div>
             <div class="dir-cat-pills">
                 @foreach (var cat in _categories)
                 {
                     <button class="@GetCatPillClass(cat.Id)" @onclick="@(() => ToggleCategory(cat.Id))">
+                        @if (_selectedCategoryId == cat.Id)
+                        {
+                            <MudIcon Icon="@Icons.Material.Filled.Check" Style="font-size:13px; margin-right:5px;" />
+                        }
                         @cat.Name
                     </button>
                 }
             </div>
         </div>
 
+        <!-- LANGUAGE -->
         <div class="dir-filter-group">
-            <span class="dir-filter-label">@Lang.T("dir.lang.label")</span>
+            <div class="dir-filter-label-row">
+                <span class="dir-filter-label">@Lang.T("dir.lang.label")</span>
+                @if (_selectedLanguages.Count > 0)
+                {
+                    <span class="dir-filter-badge">@_selectedLanguages.Count</span>
+                }
+            </div>
             <div class="dir-check-list">
                 @foreach (var lang in _availableLanguages)
                 {
-                    <label class="dir-check-label">
-                        <input type="checkbox"
-                               checked="@_selectedLanguages.Contains(lang)"
+                    var isChecked = _selectedLanguages.Contains(lang);
+                    <label class="dir-check-label @(isChecked ? "dir-check-label--active" : "")">
+                        <span class="dir-custom-check @(isChecked ? "dir-custom-check--on" : "")">
+                            @if (isChecked)
+                            {
+                                <MudIcon Icon="@Icons.Material.Filled.Check" Style="font-size:10px; color:#FFFFFF;" />
+                            }
+                        </span>
+                        <input type="checkbox" checked="@isChecked"
                                @onchange="@(() => ToggleLanguage(lang))"
-                               class="dir-checkbox" />
+                               class="dir-hidden-check" />
                         @lang
                     </label>
                 }
             </div>
         </div>
 
+        <!-- AREA -->
         <div class="dir-filter-group">
-            <span class="dir-filter-label">@Lang.T("dir.area.label")</span>
+            <div class="dir-filter-label-row">
+                <span class="dir-filter-label">@Lang.T("dir.area.label")</span>
+                @if (_selectedAreas.Count > 0)
+                {
+                    <span class="dir-filter-badge">@_selectedAreas.Count</span>
+                }
+            </div>
             <div class="dir-check-list">
                 @foreach (var area in _availableAreas)
                 {
-                    <label class="dir-check-label">
-                        <input type="checkbox"
-                               checked="@_selectedAreas.Contains(area)"
+                    var isChecked = _selectedAreas.Contains(area);
+                    <label class="dir-check-label @(isChecked ? "dir-check-label--active" : "")">
+                        <span class="dir-custom-check @(isChecked ? "dir-custom-check--on" : "")">
+                            @if (isChecked)
+                            {
+                                <MudIcon Icon="@Icons.Material.Filled.Check" Style="font-size:10px; color:#FFFFFF;" />
+                            }
+                        </span>
+                        <input type="checkbox" checked="@isChecked"
                                @onchange="@(() => ToggleArea(area))"
-                               class="dir-checkbox" />
+                               class="dir-hidden-check" />
                         @area
                     </label>
                 }
             </div>
         </div>
+
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="dir-main">
+
+        <!-- SEARCH BAR -->
+        <div class="dir-search">
+            <MudIcon Icon="@Icons.Material.Outlined.Search" Style="color:#AAAAAA; font-size:19px; flex-shrink:0;" />
+            <input type="text"
+                   class="dir-search-input"
+                   placeholder="@Lang.T("common.appbar.search")"
+                   value="@_searchText"
+                   @oninput="HandleSearchInput"
+                   autocomplete="off" />
+            @if (!string.IsNullOrEmpty(_searchText))
+            {
+                <button class="dir-search-clear" @onclick="ClearSearch">
+                    <MudIcon Icon="@Icons.Material.Filled.Close" Style="font-size:15px; color:#AAAAAA;" />
+                </button>
+            }
+        </div>
+
+        <!-- ACTIVE FILTER CHIPS -->
+        @if (HasActiveFilters)
+        {
+            <div class="dir-active-chips">
+                @if (_selectedCategoryId is not null)
+                {
+                    var catName = _categories.FirstOrDefault(c => c.Id == _selectedCategoryId)?.Name ?? "";
+                    <span class="dir-chip">
+                        @catName
+                        <button class="dir-chip-x" @onclick="@(() => { _selectedCategoryId = null; ApplyFilters(); })">×</button>
+                    </span>
+                }
+                @foreach (var lang in _selectedLanguages.ToList())
+                {
+                    <span class="dir-chip">
+                        @lang
+                        <button class="dir-chip-x" @onclick="@(() => ToggleLanguage(lang))">×</button>
+                    </span>
+                }
+                @foreach (var area in _selectedAreas.ToList())
+                {
+                    <span class="dir-chip">
+                        @area
+                        <button class="dir-chip-x" @onclick="@(() => ToggleArea(area))">×</button>
+                    </span>
+                }
+            </div>
+        }
+
+        <!-- RESULT BAR -->
         <div class="dir-result-bar">
             <p class="dir-result-count">
-                @Lang.T("dir.showing") <strong>@_filtered.Count @_categoryLabel</strong> @Lang.T("dir.in")
+                <strong>@_filtered.Count</strong> @_categoryLabel @Lang.T("dir.in")
             </p>
             <select class="dir-sort-select"
                     value="@_sortOrder"
@@ -63,6 +159,7 @@
             </select>
         </div>
 
+        <!-- CARDS -->
         <div class="dir-cards">
             @if (_filtered.Count == 0)
             {
@@ -79,6 +176,7 @@
                 }
             }
         </div>
+
     </main>
 
 </div>

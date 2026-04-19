@@ -4,12 +4,11 @@ using Fyndeer.App.Services;
 
 namespace Fyndeer.App.Pages;
 
-public partial class Directory : IDisposable
+public partial class Directory
 {
     [CascadingParameter(Name = "LangKey")] private string _langKey { get; set; } = "en";
 
     [Inject] private IDataService DataService { get; set; } = default!;
-    [Inject] private AppBarService AppBarService { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private LanguageService Lang { get; set; } = default!;
 
@@ -32,13 +31,13 @@ public partial class Directory : IDisposable
         ? "professionals"
         : _categories.FirstOrDefault(c => c.Id == _selectedCategoryId)?.Name.ToLower() ?? "professionals";
 
+    private bool HasActiveFilters =>
+        _selectedCategoryId is not null || _selectedLanguages.Count > 0 || _selectedAreas.Count > 0;
+
     protected override async Task OnInitializedAsync()
     {
         _searchText = QueryText ?? "";
         _selectedCategoryId = QueryCategory;
-
-        AppBarService.EnableSearch(QueryText);
-        AppBarService.OnSearchChanged += HandleSearchChanged;
 
         _categories = await DataService.GetCategoriesAsync();
         _all = await DataService.GetProfessionalsAsync();
@@ -55,6 +54,18 @@ public partial class Directory : IDisposable
             .OrderBy(a => a)
             .ToList();
 
+        ApplyFilters();
+    }
+
+    private void HandleSearchInput(ChangeEventArgs e)
+    {
+        _searchText = e.Value?.ToString() ?? "";
+        ApplyFilters();
+    }
+
+    private void ClearSearch()
+    {
+        _searchText = "";
         ApplyFilters();
     }
 
@@ -78,6 +89,14 @@ public partial class Directory : IDisposable
     {
         if (!_selectedAreas.Remove(area))
             _selectedAreas.Add(area);
+        ApplyFilters();
+    }
+
+    private void ClearAllFilters()
+    {
+        _selectedCategoryId = null;
+        _selectedLanguages.Clear();
+        _selectedAreas.Clear();
         ApplyFilters();
     }
 
@@ -107,26 +126,13 @@ public partial class Directory : IDisposable
         result = _sortOrder switch
         {
             "experience" => result.OrderByDescending(p => p.YearsOfExperience),
-            "az" => result.OrderBy(p => p.FullName),
-            _ => result.OrderByDescending(p => p.Rating).ThenByDescending(p => p.ReviewCount),
+            "az"         => result.OrderBy(p => p.FullName),
+            _            => result.OrderByDescending(p => p.Rating).ThenByDescending(p => p.ReviewCount),
         };
 
         _filtered = result.ToList();
     }
 
-    private async void HandleSearchChanged(string? text)
-    {
-        _searchText = text ?? "";
-        ApplyFilters();
-        await InvokeAsync(StateHasChanged);
-    }
-
     private void HandleViewProfile(string slug) =>
         Nav.NavigateTo($"/professionals/{slug}");
-
-    public void Dispose()
-    {
-        AppBarService.OnSearchChanged -= HandleSearchChanged;
-        AppBarService.DisableSearch();
-    }
 }

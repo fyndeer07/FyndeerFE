@@ -1,22 +1,25 @@
-<article class="pc-card">
+<article class="pc-card" @onclick="@HandleViewProfile">
     <div class="pc-layout">
+
         <div class="pc-left">
+            <div class="pc-avatar" style="background-color:@_avatarBg;">@_initials</div>
             @if (Professional.IsSponsored)
             {
                 <span class="pc-badge-sponsored">@Lang.T("card.sponsored")</span>
             }
-            <div class="pc-avatar" style="background-color:@_avatarBg;">
-                @_initials
-            </div>
         </div>
 
         <div class="pc-right">
             <div class="pc-top-row">
                 <div class="pc-identity">
-                    <h3 class="pc-name">@Professional.FullName</h3>
-                    <p class="pc-subtitle">
-                        @Professional.Title · @Professional.YearsOfExperience @Lang.T("card.experience")
-                    </p>
+                    <div class="pc-name-row">
+                        <h3 class="pc-name">@Professional.FullName</h3>
+                        @if (Professional.IsVerified)
+                        {
+                            <MudIcon Icon="@Icons.Material.Filled.Verified" Style="font-size:15px; color:#1D9E75; flex-shrink:0;" />
+                        }
+                    </div>
+                    <p class="pc-subtitle">@Professional.Title · @Professional.YearsOfExperience @Lang.T("card.experience")</p>
                 </div>
                 <div class="pc-rating">
                     <span class="pc-stars">@_starsDisplay</span>
@@ -26,20 +29,27 @@
             </div>
 
             <div class="pc-tags">
-                @foreach (var tag in _allTags)
+                @foreach (var lang in Professional.Languages.Take(3))
                 {
-                    <span class="pc-tag">@tag</span>
+                    <span class="pc-tag pc-tag--lang">@lang</span>
+                }
+                @foreach (var spec in Professional.Specialties.Take(3))
+                {
+                    <span class="pc-tag pc-tag--spec">@spec</span>
                 }
             </div>
 
             <p class="pc-bio">@Professional.Bio</p>
 
             <div class="pc-footer">
-                <span class="pc-location">
-                    <span class="pc-location-dot"></span>
-                    @Professional.ServiceArea · @Lang.T("card.license")@Professional.LicenseNumber
-                </span>
-                <button class="pc-view-btn" @onclick="@HandleViewProfile">
+                <div class="pc-meta">
+                    <span class="pc-location">
+                        <span class="pc-dot @(Professional.IsAcceptingClients ? "pc-dot--green" : "pc-dot--gray")"></span>
+                        @Professional.ServiceArea
+                    </span>
+                    <span class="pc-license">@Lang.T("card.license")@Professional.LicenseNumber</span>
+                </div>
+                <button class="pc-view-btn" @onclick:stopPropagation="true" @onclick="@HandleViewProfile">
                     @Lang.T("card.viewProfile")
                 </button>
             </div>

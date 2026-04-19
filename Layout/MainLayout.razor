@@ -1,15 +1,13 @@
 @inherits LayoutComponentBase
 
-<MudThemeProvider @ref="_themeProvider" Theme="@FyndeerTheme.Theme" IsDarkMode="@_isDarkMode" />
+<MudThemeProvider @ref="_themeProvider" Theme="@FyndeerTheme.Theme" />
 <MudPopoverProvider />
 <MudDialogProvider />
 <MudSnackbarProvider />
 
 <CascadingValue Value="@_langKey" Name="LangKey">
     <MudLayout>
-        <FyndeerAppBar IsDarkMode="@_isDarkMode"
-                       OnDarkModeToggle="@ToggleDarkMode"
-                       OnMenuClick="@ToggleDrawer" />
+        <FyndeerAppBar OnMenuClick="@ToggleDrawer" />
         <MudDrawer @bind-Open="@_drawerOpen" Variant="DrawerVariant.Temporary" Elevation="0">
             <NavMenu />
         </MudDrawer>
